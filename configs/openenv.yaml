@@ -1,0 +1,46 @@
+name: speechcare_env
+version: 1.0.0
+description: Clinical speech assessment RL environment for stroke severity evaluation
+
+author: venu
+license: MIT
+
+observation_space:
+  type: object
+  fields:
+    transcript: string
+    pitch_mean: float
+    pause_duration: float
+    speech_rate: float
+    articulation_score: float
+
+action_space:
+  type: object
+  fields:
+    severity:
+      type: string
+      enum: ["normal", "mild", "moderate"]
+    confidence:
+      type: float
+      range: [0.0, 1.0]
+
+reward:
+  type: float
+  range: [0.0, 1.0]
+
+api:
+  reset: reset
+  step: step
+  state: state
+
+tasks:
+  - name: easy
+    description: Clear speech patterns with strong separation
+
+  - name: medium
+    description: Overlapping speech features with moderate ambiguity
+
+  - name: hard
+    description: Conflicting signals and ambiguous speech patterns
+
+entry_point: env.environment:SpeechEnv
